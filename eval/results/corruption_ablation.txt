@@ -1,0 +1,3 @@
+=== bit-flip sweep over a 7-transaction log ===  (cargo test --release --test corruption_ablation -- --nocapture, 2 Dec 2026, Apple Silicon)
+dtn-wal       1123 bytes,   8984 flips | detected   8984 | no effect     0 | silently dropped     0 | silently altered     0
+no-checksum    365 bytes,   2920 flips | detected      0 | no effect   195 | silently dropped   574 | silently altered  2151

@@ -1,0 +1,13 @@
+running 2 tests
+test kill_target ... ignored, child process entry point for the kill campaign
+=== dtn-wal process-kill campaign (crash-sim) ===
+10000 trials: 10000 SIGKILLed mid-run, 0 exited before the kill, 108905 stdout lines collected, 513.2s
+state checked after every kill: 10000 trials, 0 mismatches
+acknowledged operations verified present: 89317
+operation in flight at the kill: committed 5136 times, absent 4864 times, never partial
+recoveries that cut off an uncommitted transaction: 144 (175 records, 24817 bytes)
+kills during rotation/checkpoint: 1925 temp segments removed, 2081 pre-checkpoint segments removed
+recoveries that started from a checkpoint: 9999
+test process_kill_campaign ... ok
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 513.23s
+[exited with code 0]

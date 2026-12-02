@@ -1,0 +1,30 @@
+dtn-wal benchmark (macos aarch64)
+
+[1] commit latency, one 256-byte bundle per commit
+  dtn-wal (fsync on)                       n=400   p50    2.985 ms  p99    4.230 ms        362 commits/s
+  dtn-wal (fsync off)                      n=4000  p50    0.009 ms  p99    0.031 ms      89100 commits/s
+  SQLite WAL, FULL + fullfsync             n=400   p50    3.013 ms  p99    4.052 ms        349 commits/s
+  SQLite WAL, FULL (macOS default fsync)   n=4000  p50    0.004 ms  p99    0.132 ms      50478 commits/s
+  naive log + F_FULLFSYNC                  n=400   p50    2.990 ms  p99    3.851 ms        369 commits/s
+  naive log, no sync                       n=4000  p50    0.004 ms  p99    0.016 ms     191530 commits/s
+
+[2] batch throughput, 64 x 256-byte bundles per commit
+  dtn-wal (fsync on)                            16941 bundles/s
+  dtn-wal (fsync off)                          262372 bundles/s
+  SQLite WAL, FULL + fullfsync                  27450 bundles/s
+  SQLite WAL, FULL (macOS default fsync)       366279 bundles/s
+  naive log + F_FULLFSYNC                       23320 bundles/s
+  naive log, no sync                           616075 bundles/s
+
+[3] dtn-wal recovery time (open + replay), default options
+  1,000 live bundles (overwrites)    ops    1000  on disk     0.36 MB  segments   1  open     0.34 ms
+  1,000 live bundles (overwrites)    ops   10000  on disk     3.64 MB  segments   1  open     2.30 ms
+  1,000 live bundles (overwrites)    ops  100000  on disk     3.17 MB  segments   1  open     2.01 ms
+  all bundles unique                 ops    1000  on disk     0.36 MB  segments   1  open     0.34 ms
+  all bundles unique                 ops   10000  on disk     3.65 MB  segments   1  open     3.20 ms
+  all bundles unique                 ops  100000  on disk    34.48 MB  segments   2  open    47.04 ms
+
+[4] CRC32C (crc32c 0.6, hardware path): 22.55 GB/s on a 64 MiB buffer (best of 10)
+[5] space: 363.9 bytes on disk per 256-byte bundle (single enqueues, incl. commit frames)
+
+results written to dtn-eval/bench_results.json

@@ -19,3 +19,4 @@ thiserror = "1.0"
 [dev-dependencies]
 tempfile = "3.10"
 crash-sim = { version = "0.2.0", path = "../crash-sim" }
+rusqlite = { version = "0.31", features = ["bundled"] }

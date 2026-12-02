@@ -1,0 +1,8 @@
+=== baseline process-kill campaign (2000 trials per engine) ===
+dtn-wal       trials  2000 (killed 2000, exited early 0) | consistent  2000 | lost acknowledged data     0 (0 bundles) | partial operation     0 | recovery errors 0 | acked ops 15793 | 101.0s
+sqlite        trials  2000 (killed 2000, exited early 0) | consistent  2000 | lost acknowledged data     0 (0 bundles) | partial operation     0 | recovery errors 0 | acked ops 26479 | 200.1s
+no-commit     trials  2000 (killed 2000, exited early 0) | consistent  1182 | lost acknowledged data     0 (0 bundles) | partial operation   818 | recovery errors 0 | acked ops 15850 | 221.0s
+buffered-ack  trials  2000 (killed 2000, exited early 0) | consistent  1930 | lost acknowledged data    57 (1445 bundles) | partial operation    13 | recovery errors 0 | acked ops 425258 | 1345.0s
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1867.26s
+
+[exited with code 0]
