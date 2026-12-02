@@ -46,6 +46,8 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 [[package]]
 name = "crash-sim"
 version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "159840226e2516d2c2c688d5b5cdd1a2de1e52806bbfb34ccae2bd016671a7f0"
 
 [[package]]
 name = "crc32c"
